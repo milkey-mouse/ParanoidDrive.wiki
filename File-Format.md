@@ -24,8 +24,8 @@ For the purposes of this document, `byte` = `octet`
     - 1 bit for if compression is enabled
     - The other 7 bits are reserved for future use, but should be set to zero
 - 32 bytes for a SHA-256 hash of the file
-    - [The chance of this hash colliding is less than that of getting struck by lightning as you're elected President while trying to turn in your winning Powerball ticket.](http://stackoverflow.com/a/4014407/4183827)
+    - [The chance of this hash colliding is less than that of getting struck by lightning as you're elected President while you're trying to turn in your winning Powerball ticket.](http://stackoverflow.com/a/4014407/4183827)
 - File contents
-    - If encryption is enabled, this will be the original file contents bzipped and then encrypted
-    - Otherwise, this will be the original file contents encrypted
+    - If encryption is enabled, this will be the original file contents bzipped and then encrypted.
+    - Otherwise, this will be the original file contents encrypted.
 
