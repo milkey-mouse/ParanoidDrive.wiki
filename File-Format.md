@@ -23,9 +23,12 @@ For the purposes of this document, `byte` = `octet`
 - 1 byte of metadata
     - 1 bit for if compression is enabled
     - The other 7 bits are reserved for future use, but should be set to zero
-- 32 bytes for a SHA-256 hash of the file
-    - [The chance of this hash colliding is less than that of getting struck by lightning as you're elected President while you're trying to turn in your winning Powerball ticket.](http://stackoverflow.com/a/4014407/4183827)
+- 8 bytes for the file size
+    - When checking if files are different, it first checks the file size. If they're the same, it has to do the more intensive hash check. Otherwise, the files are already deemed different, meaning the hash is only necessary 
+    - Being able to store 18.44 exabyte files may seem excessive, but you have to be Future-Proof™! After all, "paranoid" is in the name.
+- 28 bytes for a SHA-224 hash of the file
+    - [The chance of this hash colliding is less than that of getting struck by lightning as you're elected President on your way to turn in your winning Powerball ticket.](http://stackoverflow.com/a/4014407/4183827)
+    - The hash needs to be of the original unencrypted file (encrypted, of course), making it ever-so-slightly less secure for the sake of faster sync times.
 - File contents
     - If encryption is enabled, this will be the original file contents bzipped and then encrypted.
     - Otherwise, this will be the original file contents encrypted.
-
